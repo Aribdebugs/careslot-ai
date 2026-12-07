@@ -1,0 +1,5 @@
+# Python packages for CareSlot AI. Install with: pip install -r requirements.txt
+# New packages are added here on the day they are first needed.
+Django>=5.2,<5.3
+python-dotenv>=1.0
+whitenoise>=6.7
