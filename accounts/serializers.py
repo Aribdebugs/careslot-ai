@@ -115,6 +115,8 @@ class UserSerializer(serializers.ModelSerializer):
                 "specialization": doctor.specialization,
                 "qualification": doctor.qualification,
                 "consultation_fee": doctor.consultation_fee,
+                "experience_years": doctor.experience_years,
+                "photo": doctor.photo_url,
                 "rating": doctor.rating,
             }
         return None
