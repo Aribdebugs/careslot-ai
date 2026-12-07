@@ -1,0 +1,34 @@
+{% extends "frontend/base.html" %}
+{% load static careslot_tags %}
+{% block content %}
+<div class="page-head"><div><h1>{% t "My profile" %}</h1><p>{% t "Update your contact details and password." %}</p></div></div>
+<div id="must-change" class="alert warn hidden"><svg class="i"><use href="#i-shield"/></svg><span>{% t "You are using a temporary password. Choose a new one to continue." %}</span></div>
+<div class="grid cols-2">
+  <div class="card">
+    <div class="row" style="gap:14px;margin-bottom:16px"><span id="me-avatar"></span><div><h2 id="me-name" style="margin:0"></h2><small id="me-role"></small></div></div>
+    <form id="profile-form" novalidate>
+      <div class="field"><label for="p-email">{% t "Email" %}</label><input id="p-email" disabled></div>
+      <div class="form-grid">
+        <div class="field"><label for="p-name">{% t "Full name" %}</label><input id="p-name" name="name"></div>
+        <div class="field"><label for="p-phone">{% t "Mobile number" %}</label><input id="p-phone" name="phone" type="tel"></div>
+      </div>
+      <div class="field patient-only hidden"><label for="p-address">{% t "Address" %}</label><input id="p-address" name="address"></div>
+      <div class="form-grid doctor-only hidden">
+        <div class="field"><label for="p-spec">{% t "Specialization" %}</label><input id="p-spec" name="specialization"></div>
+        <div class="field"><label for="p-qual">{% t "Qualification" %}</label><input id="p-qual" name="qualification"></div>
+      </div>
+      <p class="muted doctor-only hidden" id="doctor-locked"></p>
+      <button class="btn" type="submit">{% t "Save details" %}</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>{% t "Change password" %}</h2>
+    <form id="password-form" novalidate style="margin-top:12px">
+      <div class="field"><label for="old_password">{% t "Current password" %}</label><input id="old_password" name="old_password" type="password" autocomplete="current-password"></div>
+      <div class="field"><label for="new_password">{% t "New password" %}</label><input id="new_password" name="new_password" type="password" autocomplete="new-password"></div>
+      <button class="btn" type="submit">{% t "Change password" %}</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'careslot/js/pages/auth.js' %}"></script>{% endblock %}
