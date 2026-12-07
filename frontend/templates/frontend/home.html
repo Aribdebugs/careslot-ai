@@ -1,6 +1,6 @@
 {% extends "frontend/base.html" %}
 {% load static careslot_tags %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'careslot/css/pages/home.css' %}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'careslot/css/pages/home.css' %}"><link rel="stylesheet" href="{% static 'careslot/css/pages/doctors.css' %}">{% endblock %}
 {% block content %}
 <section class="hero">
   <div>
@@ -34,4 +34,16 @@
   <div class="step-card"><div class="n">3</div><h3>{% t "Pick a time" %}</h3><p class="muted">{% t "Only free slots are shown." %}</p></div>
   <div class="step-card"><div class="n">4</div><h3>{% t "Confirm" %}</h3><p class="muted">{% t "Get a code; cancel or move it any time before." %}</p></div>
 </section>
+<section>
+  <div class="section-title"><h2>{% t "Departments" %}</h2><a href="/doctors/">{% t "All doctors" %} →</a></div>
+  <div id="departments" class="grid cols-4"><div class="skeleton" style="height:76px"></div></div>
+</section>
+<section style="margin-top:28px">
+  <div class="section-title"><h2>{% t "Top-rated doctors" %}</h2></div>
+  <div id="top-doctors" class="grid cols-3"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'careslot/js/doctor-card.js' %}"></script>
+<script src="{% static 'careslot/js/pages/home.js' %}"></script>
 {% endblock %}
