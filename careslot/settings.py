@@ -46,8 +46,9 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "rest_framework",
     # CareSlot AI apps
-    "accounts",  # Day 1, step 6: remove the "# " at the start of this line
+    "accounts",
 ]
 
 MIDDLEWARE = [
@@ -108,7 +109,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # ---------------------------------------------------------------------------
 # Authentication (FR-01)
 # ---------------------------------------------------------------------------
-AUTH_USER_MODEL = "accounts.User"  # Day 1, step 6: remove the "# " at the start of this line
+AUTH_USER_MODEL = "accounts.User"
 LOGIN_URL = "/login/"
 
 # Django stores passwords as salted PBKDF2-SHA256 hashes by default (NFR-01).
@@ -133,6 +134,21 @@ if not DEBUG:
     if env_bool("DJANGO_BEHIND_HTTPS_PROXY", False):
         SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
         SECURE_SSL_REDIRECT = True
+
+# ---------------------------------------------------------------------------
+# Django REST Framework
+# ---------------------------------------------------------------------------
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"],
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
+    "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"]
+    + (["rest_framework.renderers.BrowsableAPIRenderer"] if DEBUG else []),
+    "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser", "rest_framework.parsers.FormParser"],
+    "DEFAULT_THROTTLE_RATES": {"login": "20/min", "register": "30/hour"},
+    "COERCE_DECIMAL_TO_STRING": False,
+    "DATE_FORMAT": "%Y-%m-%d",
+    "TIME_FORMAT": "%H:%M",
+}
 
 # ---------------------------------------------------------------------------
 # Internationalisation (clinic runs on Bangladesh time)
