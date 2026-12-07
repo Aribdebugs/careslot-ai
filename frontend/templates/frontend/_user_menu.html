@@ -1,0 +1,11 @@
+{% load careslot_tags %}<div style="position:relative">
+  <button class="user-chip" id="user-menu-btn" type="button" aria-haspopup="true">
+    <span class="avatar sm" style="background:#7C5CFF">{{ user.name|slice:":1"|upper }}</span>
+    <span class="who"><b>{{ user.name }}</b><small>{% t user.get_role_display %}</small></span>
+    <svg class="i sm"><use href="#i-chevron-down"/></svg>
+  </button>
+  <div class="menu hidden" id="user-menu">
+    <a href="/profile/"><svg class="i sm"><use href="#i-user"/></svg>{% t "My profile" %}</a>
+    <button type="button" data-logout><svg class="i sm"><use href="#i-logout"/></svg>{% t "Sign out" %}</button>
+  </div>
+</div>

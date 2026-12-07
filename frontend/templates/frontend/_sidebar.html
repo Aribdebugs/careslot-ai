@@ -1,0 +1,26 @@
+{% load careslot_tags %}<aside class="sidebar" id="sidebar">
+  <a class="brand" href="/"><span class="brand-mark"><svg class="i"><use href="#i-heart"/></svg></span><span>CareSlot <em>AI</em></span></a>
+  {% if user.role == "doctor" %}
+    <div class="nav-label">{% t "Workspace" %}</div>
+    <a class="nav-item" href="/doctor/" data-exact><svg class="i"><use href="#i-dashboard"/></svg>{% t "Dashboard" %}</a>
+    <a class="nav-item" href="/doctor/availability/"><svg class="i"><use href="#i-clock"/></svg>{% t "Working hours" %}</a>
+    <a class="nav-item" href="/profile/"><svg class="i"><use href="#i-user"/></svg>{% t "Profile" %}</a>
+    <div class="sidebar-foot">
+      <div class="side-card"><h4><svg class="i sm"><use href="#i-stethoscope"/></svg>{{ user.name }}</h4>
+        <p>{% t "Start each visit from the dashboard so patients see an accurate wait time." %}</p></div>
+    </div>
+  {% else %}
+    <div class="nav-label">{% t "Clinic" %}</div>
+    <a class="nav-item" href="/admin-panel/" data-exact><svg class="i"><use href="#i-dashboard"/></svg>{% t "Overview" %}</a>
+    <a class="nav-item" href="/admin-panel/appointments/"><svg class="i"><use href="#i-calendar"/></svg>{% t "Appointments" %}</a>
+    <a class="nav-item" href="/admin-panel/high-risk/"><svg class="i"><use href="#i-alert"/></svg>{% t "High risk" %}</a>
+    <a class="nav-item" href="/admin-panel/doctors/"><svg class="i"><use href="#i-stethoscope"/></svg>{% t "Doctors" %}</a>
+    <a class="nav-item" href="/admin-panel/departments/"><svg class="i"><use href="#i-building"/></svg>{% t "Departments" %}</a>
+    <a class="nav-item" href="/admin-panel/patients/"><svg class="i"><use href="#i-users"/></svg>{% t "Patients" %}</a>
+    <a class="nav-item" href="/admin-panel/reports/"><svg class="i"><use href="#i-chart"/></svg>{% t "Reports" %}</a>
+    <div class="sidebar-foot">
+      <div class="side-card" id="ai-card"><h4><svg class="i sm"><use href="#i-sparkles"/></svg>{% t "AI no-show model" %}</h4>
+        <p id="ai-card-text">{% t "Scores each booking so you know whom to remind." %}</p></div>
+    </div>
+  {% endif %}
+</aside>
