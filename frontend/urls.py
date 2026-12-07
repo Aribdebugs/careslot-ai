@@ -10,7 +10,8 @@ urlpatterns = [
     path("", page("home.html", "Book a doctor", public=True), name="home"),
     path("login/", page("login.html", "Sign in", public=True, guests_only=True), name="login"),
     path("register/", page("register.html", "Create an account", public=True, guests_only=True), name="register"),
-    path("doctors/", page(SOON, "Find a doctor", public=True, arrives_on=5), name="doctors"),
+    path("doctors/", page("doctors.html", "Find a doctor", public=True), name="doctors"),
+    path("book/<int:doctor_id>/", page(SOON, "Book an appointment", public=True, arrives_on=6), name="book"),
     # Any signed-in user
     path("profile/", page("profile.html", "My profile"), name="profile"),
     # Patient

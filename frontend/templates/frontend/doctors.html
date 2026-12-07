@@ -1,0 +1,20 @@
+{% extends "frontend/base.html" %}
+{% load static careslot_tags %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'careslot/css/pages/doctors.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% t "Find a doctor" %}</h1><p>{% t "Filter by department, search by name or speciality, or pick a day you are free." %}</p></div></div>
+<form id="filters" class="filter-bar">
+  <div class="field"><label for="department">{% t "Department" %}</label><select id="department" name="department"><option value="">{% t "All departments" %}</option></select></div>
+  <div class="field"><label for="date">{% t "Free on" %}</label><input id="date" name="date" type="date"></div>
+  <div class="field"><label for="sort">{% t "Sort by" %}</label>
+    <select id="sort" name="sort"><option value="name">{% t "Name" %}</option><option value="rating">{% t "Rating" %}</option><option value="experience">{% t "Experience" %}</option><option value="fee">{% t "Lowest fee" %}</option><option value="soonest">{% t "Soonest free" %}</option></select></div>
+  <div class="field" style="grid-column:span 2"><label for="q">{% t "Search" %}</label>
+    <div class="input-icon"><svg class="i"><use href="#i-search"/></svg><input id="q" name="q" placeholder="{% t 'Doctor name or speciality' %}"></div></div>
+</form>
+<div class="results-head"><b id="count"></b></div>
+<div id="results" class="grid cols-3"></div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'careslot/js/doctor-card.js' %}"></script>
+<script src="{% static 'careslot/js/pages/doctors.js' %}"></script>
+{% endblock %}
