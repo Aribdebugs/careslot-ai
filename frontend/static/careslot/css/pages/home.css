@@ -1,0 +1,22 @@
+/* Landing page: hero visual with a sample doctor card and floating status cards */
+.hero-visual { min-height: 380px; display: grid; place-items: center; }
+.hv-card { width: min(340px, 90%); background: var(--surface); border-radius: 24px; box-shadow: var(--shadow-lg); overflow: hidden; }
+.hv-card .cover { height: 110px; margin: 8px 8px 0; border-radius: 18px; background: linear-gradient(135deg, #CFE0FF 0%, #E6EEFF 55%, #F1E9FF 100%); }
+.hv-body { padding: 0 22px 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.hv-body .avatar.xl { margin-top: -48px; }
+.hv-name { font-size: 1.15rem; }
+.hv-stats { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; border-top: 1px solid var(--line); margin-top: 6px; padding-top: 10px; text-align: center; }
+.hv-stats b { display: block; }
+.hv-stats small { color: var(--muted); font-size: .76rem; }
+.hv-float { position: absolute; display: flex; gap: 10px; align-items: center; background: var(--surface); border-radius: 16px; padding: 10px 14px; box-shadow: var(--shadow-lg); }
+.hv-float b { display: block; font-size: .86rem; }
+.hv-float small { color: var(--muted); font-size: .76rem; }
+.hv-float.one { left: 0; bottom: 70px; }
+.hv-float.two { right: 0; top: 70px; }
+.kpi-dot { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--primary-50); color: var(--primary-600); }
+.kpi-dot.green { background: var(--success-50); color: var(--success); }
+.section-title { display: flex; align-items: center; justify-content: space-between; margin: 10px 0 14px; }
+.dept-card { display: flex; align-items: center; gap: 12px; color: inherit; }
+.dept-card:hover { text-decoration: none; box-shadow: var(--shadow-lg); }
+.dept-card .ico { width: 44px; height: 44px; border-radius: 14px; background: var(--primary-50); color: var(--primary-600); display: grid; place-items: center; }
+@media (max-width: 1080px) { .hero-visual { display: none; } }

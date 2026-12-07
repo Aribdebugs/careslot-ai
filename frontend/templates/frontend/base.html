@@ -1,0 +1,72 @@
+{% load static careslot_tags %}<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% t title %} · CareSlot AI</title>
+  <link rel="icon" href="{% static 'careslot/favicon.svg' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="{% static 'careslot/css/style.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+{% include "frontend/_icons.html" %}
+{% if sidebar_shell %}
+<div class="app">
+  {% include "frontend/_sidebar.html" %}
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" type="button" data-toggle-nav="#sidebar" aria-label="{% t 'Menu' %}"><svg class="i"><use href="#i-menu"/></svg></button>
+      <div class="title">{% t title %}</div>
+      <div class="spacer"></div>
+      <span class="date-chip"><svg class="i sm"><use href="#i-calendar"/></svg><span data-today></span></span>
+      {% include "frontend/_user_menu.html" %}
+    </header>
+    <div class="content">
+{% else %}
+<div class="top-shell">
+  <header class="header">
+    <div class="inner">
+      <a class="brand" href="/"><span class="brand-mark"><svg class="i"><use href="#i-heart"/></svg></span><span>CareSlot <em>AI</em></span></a>
+      <nav class="pill-nav" id="pill-nav" aria-label="{% t 'Main' %}">
+        {% if user.is_authenticated %}
+          <a href="/doctors/">{% t "Find a doctor" %}</a>
+          <a href="/patient/">{% t "My appointments" %}</a>
+          <a href="/profile/">{% t "Profile" %}</a>
+        {% else %}
+          <a href="/" data-exact>{% t "Home" %}</a>
+          <a href="/doctors/">{% t "Find a doctor" %}</a>
+        {% endif %}
+      </nav>
+      <div class="row" style="margin-left:auto">
+        {% block lang_switch %}{% endblock %}
+        {% if user.is_authenticated %}
+          {% include "frontend/_user_menu.html" %}
+        {% else %}
+          <a class="btn secondary small" href="/login/">{% t "Sign in" %}</a>
+          <a class="btn small" href="/register/">{% t "Register" %}</a>
+        {% endif %}
+        <button class="icon-btn menu-toggle" type="button" data-toggle-nav="#pill-nav" aria-label="{% t 'Menu' %}"><svg class="i"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="{% block main_class %}content{% endblock %}">
+{% endif %}
+{% block content %}{% endblock %}
+{% if sidebar_shell %}
+    </div>
+  </div>
+</div>
+{% else %}
+  </main>
+  <footer class="site-footer">{{ clinic_name }} · {{ clinic_address }} · {{ clinic_phone }} — {% t "Risk scores are advisory and never block a booking." %}</footer>
+</div>
+{% endif %}
+<div id="toast" role="status" aria-live="polite"></div>
+{{ js_strings|json_script:"cs-strings" }}
+<script src="{% static 'careslot/js/common.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

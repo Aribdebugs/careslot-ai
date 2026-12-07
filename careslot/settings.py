@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "rest_framework",
     # CareSlot AI apps
     "accounts",
+    "frontend",
 ]
 
 MIDDLEWARE = [
@@ -76,6 +77,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "frontend.context_processors.ui",
             ],
         },
     },
@@ -188,3 +190,10 @@ LOGGING = {
         for name in ("accounts",)
     },
 }
+
+# ---------------------------------------------------------------------------
+# CareSlot AI business settings
+# ---------------------------------------------------------------------------
+CARESLOT_CLINIC_NAME = os.environ.get("CARESLOT_CLINIC_NAME", "CareSlot Clinic")
+CARESLOT_CLINIC_ADDRESS = os.environ.get("CARESLOT_CLINIC_ADDRESS", "Uttara, Dhaka 1230")
+CARESLOT_CLINIC_PHONE = os.environ.get("CARESLOT_CLINIC_PHONE", "+880 1XXX-XXXXXX")

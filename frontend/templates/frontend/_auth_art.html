@@ -1,0 +1,11 @@
+{% load careslot_tags %}<div class="auth-art" aria-hidden="true">
+  <div>
+    <h2>{% t "Your clinic visit, planned in minutes." %}</h2>
+    <p>{% t "Book a free slot, get reminders and see your waiting time on the day." %}</p>
+  </div>
+  <div>
+    <div class="float"><span class="avatar" style="background:#7C5CFF">SR</span><div><b>Dr. Sabrina Rahman</b><br><small class="muted">Obstetrics · {% t "Sun, 10:00 AM" %}</small></div></div>
+    <div class="float"><span class="avatar" style="background:#0EA5A0"><svg class="i"><use href="#i-check"/></svg></span><div><b>{% t "Appointment confirmed" %}</b><br><small class="muted">CS-261129-7K2F</small></div></div>
+  </div>
+  <small>{{ clinic_name }} · {{ clinic_address }}</small>
+</div>
