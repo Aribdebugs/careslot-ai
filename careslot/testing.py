@@ -9,6 +9,7 @@ from unittest import mock
 from django.utils import timezone
 
 from accounts.models import Gender, Patient, Role, User
+from clinic.models import Department, Doctor, TimeSlot
 
 PASSWORD = "Str0ng-Passw0rd!"
 
@@ -23,6 +24,23 @@ def make_patient(email: str = "patient@example.com", name: str = "Arif Hossain",
         email=email, password=PASSWORD, name=name, phone="01712345678", role=Role.PATIENT, **extra
     )
     return Patient.objects.create(user=user, date_of_birth=dob, gender=gender)
+
+
+def make_department(name: str = "Medicine", **extra) -> Department:
+    return Department.objects.create(name=name, **extra)
+
+
+def make_doctor(email: str = "doctor@example.com", name: str = "Dr. Nusrat Jahan", department: Department | None = None,
+                fee: str = "800.00", **extra) -> Doctor:
+    department = department or Department.objects.get_or_create(name="Medicine")[0]
+    user = User.objects.create_user(email=email, password=PASSWORD, name=name, phone="01812345678", role=Role.DOCTOR)
+    return Doctor.objects.create(
+        user=user, department=department, specialization="General Medicine", consultation_fee=fee, **extra
+    )
+
+
+def make_slot(doctor: Doctor, day: date, start: time = time(10, 0), end: time = time(10, 15), **extra) -> TimeSlot:
+    return TimeSlot.objects.create(doctor=doctor, slot_date=day, start_time=start, end_time=end, **extra)
 
 
 def aware(day: date, at: time) -> datetime:
