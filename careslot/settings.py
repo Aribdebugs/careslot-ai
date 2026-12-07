@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "rest_framework",
     # CareSlot AI apps
     "accounts",
+    "clinic",
     "frontend",
 ]
 
@@ -165,6 +166,10 @@ USE_TZ = True
 # ---------------------------------------------------------------------------
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+# Uploaded files (doctor photos). Served by Django only while DEBUG is on.
+MEDIA_URL = "media/"
+MEDIA_ROOT = BASE_DIR / "media"
+
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {
@@ -187,7 +192,7 @@ LOGGING = {
     "root": {"handlers": ["console"], "level": "WARNING"},
     "loggers": {
         name: {"handlers": ["console"], "level": "INFO", "propagate": False}
-        for name in ("accounts",)
+        for name in ("accounts", "clinic")
     },
 }
 
@@ -197,3 +202,7 @@ LOGGING = {
 CARESLOT_CLINIC_NAME = os.environ.get("CARESLOT_CLINIC_NAME", "CareSlot Clinic")
 CARESLOT_CLINIC_ADDRESS = os.environ.get("CARESLOT_CLINIC_ADDRESS", "Uttara, Dhaka 1230")
 CARESLOT_CLINIC_PHONE = os.environ.get("CARESLOT_CLINIC_PHONE", "+880 1XXX-XXXXXX")
+# FR-05.03: slots are generated this many days ahead.
+CARESLOT_SLOT_HORIZON_DAYS = int(os.environ.get("CARESLOT_SLOT_HORIZON_DAYS", "28"))
+# FR-13.01: used for the wait-time estimate until a doctor has completed visits.
+CARESLOT_DEFAULT_CONSULT_MINUTES = int(os.environ.get("CARESLOT_DEFAULT_CONSULT_MINUTES", "15"))
