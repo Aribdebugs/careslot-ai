@@ -47,7 +47,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     # CareSlot AI apps
-    # "accounts",  # Day 1, step 6: remove the "# " at the start of this line
+    "accounts",  # Day 1, step 6: remove the "# " at the start of this line
 ]
 
 MIDDLEWARE = [
@@ -108,7 +108,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # ---------------------------------------------------------------------------
 # Authentication (FR-01)
 # ---------------------------------------------------------------------------
-# AUTH_USER_MODEL = "accounts.User"  # Day 1, step 6: remove the "# " at the start of this line
+AUTH_USER_MODEL = "accounts.User"  # Day 1, step 6: remove the "# " at the start of this line
 LOGIN_URL = "/login/"
 
 # Django stores passwords as salted PBKDF2-SHA256 hashes by default (NFR-01).
