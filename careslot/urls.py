@@ -13,6 +13,7 @@ urlpatterns = [
     path("django-admin/", admin.site.urls),
     path("api/", include("accounts.urls")),
     path("api/", include("clinic.urls")),
+    path("api/", include("appointments.urls")),
     path("", include("frontend.urls")),
 ]
 
