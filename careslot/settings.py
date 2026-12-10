@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     # CareSlot AI apps
     "accounts",
     "clinic",
+    "appointments",
     "frontend",
 ]
 
@@ -192,7 +193,7 @@ LOGGING = {
     "root": {"handlers": ["console"], "level": "WARNING"},
     "loggers": {
         name: {"handlers": ["console"], "level": "INFO", "propagate": False}
-        for name in ("accounts", "clinic")
+        for name in ("accounts", "clinic", "appointments")
     },
 }
 
@@ -206,3 +207,5 @@ CARESLOT_CLINIC_PHONE = os.environ.get("CARESLOT_CLINIC_PHONE", "+880 1XXX-XXXXX
 CARESLOT_SLOT_HORIZON_DAYS = int(os.environ.get("CARESLOT_SLOT_HORIZON_DAYS", "28"))
 # FR-13.01: used for the wait-time estimate until a doctor has completed visits.
 CARESLOT_DEFAULT_CONSULT_MINUTES = int(os.environ.get("CARESLOT_DEFAULT_CONSULT_MINUTES", "15"))
+# FR-10.03: a no-show can be marked this many minutes after the start time.
+CARESLOT_NO_SHOW_GRACE_MINUTES = int(os.environ.get("CARESLOT_NO_SHOW_GRACE_MINUTES", "15"))
