@@ -1,0 +1,67 @@
+/* Booking page: three panels (date and time | doctor list | doctor detail), as in the reference design */
+.booking { display: grid; grid-template-columns: 340px minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
+.booking .card h2 { font-size: 1.05rem; }
+.steps-mini { display: flex; gap: 6px; flex-wrap: wrap; }
+.steps-mini span { font-size: .76rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+.steps-mini span.done { background: var(--success-50); color: var(--success); border-color: #BFE6CD; }
+.steps-mini span.now { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* month calendar */
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 10px; }
+.cal-head b { font-size: .95rem; }
+.cal-head .icon-btn { width: 32px; height: 32px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.cal-grid .dow { font-size: .72rem; font-weight: 700; color: var(--muted); padding: 4px 0; }
+.cal-grid button { height: 38px; border-radius: 12px; border: 0; background: none; font: inherit; font-weight: 600; color: var(--line-2); cursor: default; position: relative; }
+.cal-grid button.has { color: var(--ink); cursor: pointer; background: var(--surface-2); }
+.cal-grid button.has::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--success); }
+.cal-grid button.has:hover { background: var(--primary-50); }
+.cal-grid button.today { outline: 1px dashed var(--primary-100); }
+.cal-grid button.sel { background: var(--primary); color: #fff; }
+.cal-grid button.sel::after { background: #fff; }
+.time-group { margin-top: 12px; }
+.time-group small { display: block; font-weight: 700; margin-bottom: 6px; }
+
+/* doctor list (center) */
+.doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.doc-mini { border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: var(--surface); }
+.doc-mini.selected { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(47, 107, 255, .14); }
+.doc-mini .top { display: flex; gap: 10px; align-items: center; }
+.doc-mini .top b { display: block; font-size: .92rem; }
+.doc-mini .top small { color: var(--muted); font-size: .78rem; }
+.doc-mini .meta { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); }
+.doc-mini .meta b { color: var(--ink); }
+
+/* doctor detail (right) */
+.dd-photo { display: grid; place-items: center; margin: 6px 0 10px; }
+.dd-photo .avatar { width: 112px; height: 112px; font-size: 2rem; }
+.detail-block { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.detail-block h3 { font-size: .9rem; display: flex; align-items: center; gap: 8px; }
+.review { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: .84rem; }
+
+@media (max-width: 1240px) { .booking { grid-template-columns: 340px minmax(0, 1fr); } .booking .bk-right { grid-column: 1 / -1; } }
+@media (max-width: 860px) { .booking { grid-template-columns: 1fr; } }
+
+/* My appointments */
+.next-card { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; background: linear-gradient(120deg, #2F6BFF 0%, #6A4CFF 100%); color: #EAF0FF; border-radius: 22px; padding: 22px; margin-bottom: 20px; box-shadow: 0 16px 40px rgba(47, 107, 255, .28); }
+.next-card .date-box { background: rgba(255, 255, 255, .16); border-radius: 18px; padding: 12px 18px; text-align: center; }
+.next-card .date-box b { display: block; font-size: 1.9rem; line-height: 1; color: #fff; }
+.next-card h2 { color: #fff; margin: 0; }
+.next-card small { color: #DCE6FF; font-weight: 600; }
+.next-card .wait-pill small { color: var(--muted); font-weight: 500; }
+.next-card .wait-pill { background: rgba(255, 255, 255, .95); color: var(--ink); border-radius: 16px; padding: 12px 16px; min-width: 220px; }
+.next-card .wait-pill b { font-size: 1.2rem; }
+.appt-row { display: grid; grid-template-columns: 64px minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+.appt-row + .appt-row { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+.appt-row .date-box { text-align: center; background: var(--primary-50); color: var(--primary-600); border-radius: 14px; padding: 8px 0; }
+.appt-row .date-box b { display: block; font-size: 1.35rem; line-height: 1; }
+.appt-row .date-box small { font-size: .72rem; font-weight: 700; color: var(--primary-600); }
+.appt-row .actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.appt-row .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .78rem; color: var(--muted); }
+.wait-box { margin-top: 8px; background: var(--primary-50); color: var(--primary-700); border-radius: 12px; padding: 8px 12px; font-size: .84rem; }
+@media (max-width: 760px) {
+  .next-card { grid-template-columns: auto 1fr; }
+  .next-card .wait-pill { grid-column: 1 / -1; }
+  .appt-row { grid-template-columns: 56px 1fr; }
+  .appt-row .when-col, .appt-row .actions { grid-column: 2; justify-content: flex-start; }
+}

@@ -1,0 +1,31 @@
+{% extends "frontend/base.html" %}
+{% load static careslot_tags %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'careslot/css/pages/booking.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% t "Book an appointment" %}</h1><p>{% t "Choose the doctor, a day and a free time, then confirm." %}</p></div>
+  <div class="steps-mini" id="steps"></div>
+</div>
+<div id="reschedule-note" class="alert info hidden"></div>
+<div class="booking">
+  <section class="card bk-left">
+    <h2>{% t "Date and time" %}</h2>
+    <div id="calendar"></div>
+    <h3 id="day-title" style="margin-top:14px"></h3>
+    <div id="times"></div>
+    <div class="field" id="concerns-field" style="margin-top:16px">
+      <label for="concerns">{% t "What would you like to discuss?" %} <small>({% t "optional" %})</small></label>
+      <textarea id="concerns" maxlength="500" placeholder="{% t 'For example: fever for three days' %}"></textarea>
+      <div class="hint"><span id="count">0</span>/500 · {% t "Please do not include sensitive medical history." %}</div>
+    </div>
+    <button class="btn block" id="confirm" type="button" disabled>{% t "Choose a time" %}</button>
+  </section>
+  <section class="card bk-center" id="center">
+    <div class="card-head"><h2>{% t "Doctors" %}</h2>
+      <div class="input-icon" style="width:240px"><svg class="i"><use href="#i-search"/></svg><input id="doc-search" placeholder="{% t 'Search doctor' %}"></div></div>
+    <div id="doctor-list" class="doc-grid"></div>
+  </section>
+  <aside class="card bk-right" id="doctor-detail"><div class="skeleton" style="height:320px"></div></aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'careslot/js/pages/booking.js' %}" data-doctor-id="{{ kwargs.doctor_id }}" data-signed-in="{{ user.is_authenticated|yesno:'1,0' }}" data-role="{{ user.role|default:'' }}"></script>{% endblock %}

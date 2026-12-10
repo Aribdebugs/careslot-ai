@@ -11,11 +11,11 @@ urlpatterns = [
     path("login/", page("login.html", "Sign in", public=True, guests_only=True), name="login"),
     path("register/", page("register.html", "Create an account", public=True, guests_only=True), name="register"),
     path("doctors/", page("doctors.html", "Find a doctor", public=True), name="doctors"),
-    path("book/<int:doctor_id>/", page(SOON, "Book an appointment", public=True, arrives_on=6), name="book"),
+    path("book/<int:doctor_id>/", page("book.html", "Book an appointment", public=True), name="book"),
     # Any signed-in user
     path("profile/", page("profile.html", "My profile"), name="profile"),
     # Patient
-    path("patient/", page(SOON, "My appointments", (PATIENT,), arrives_on=6), name="patient-home"),
+    path("patient/", page("patient_appointments.html", "My appointments", (PATIENT,)), name="patient-home"),
     # Doctor
     path("doctor/", page(SOON, "Dashboard", (DOCTOR,), arrives_on=7), name="doctor-home"),
     path("doctor/availability/", page(SOON, "Working hours", (DOCTOR,), arrives_on=7), name="doctor-availability"),

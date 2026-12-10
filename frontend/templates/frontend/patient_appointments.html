@@ -1,0 +1,17 @@
+{% extends "frontend/base.html" %}
+{% load static careslot_tags %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'careslot/css/pages/booking.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% t "My appointments" %}</h1><p>{% t "Cancel or move a booking before it starts. Wait times appear on the day." %}</p></div>
+  <a class="btn" href="/doctors/"><svg class="i"><use href="#i-plus"/></svg>{% t "Book new" %}</a>
+</div>
+<div id="next"></div>
+<div class="tabs" role="tablist">
+  <button type="button" data-tab="upcoming" class="active">{% t "Upcoming" %}<span class="count" id="c-upcoming">0</span></button>
+  <button type="button" data-tab="completed">{% t "Completed" %}<span class="count" id="c-completed">0</span></button>
+  <button type="button" data-tab="cancelled">{% t "Cancelled" %}<span class="count" id="c-cancelled">0</span></button>
+</div>
+<div class="card" id="list"><div class="skeleton" style="height:80px"></div></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'careslot/js/pages/my_appointments.js' %}"></script>{% endblock %}
